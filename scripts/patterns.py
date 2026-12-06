@@ -5,6 +5,7 @@ references/how_to_check.csv says how each of the 214 registry records is checked
 - words, stills, frames: written into to_judge.md for Claude to judge from words.json, stills/ and strips/;
 - sound: for the maker's ears;
 - context: applies only to some stories;
+- captions: not checked, the skill leaves captions out;
 - R, O and U records: not rules of the style (rejected, single observations, undeterminable).
 
 compare.py calls evaluate(); the statements quoted in to_judge.md come from the registry itself."""
@@ -218,14 +219,6 @@ def rules(M):
         sh = float((S.upd_hold_run_max >= 8).mean())
         return inside(sh, lo, hi), f'{pct(sh)} of shots hold a still of ≥ 8 frames', f'{pct(lo)}–{pct(hi)}'
 
-    def r115():
-        b0, b1 = V['caption_band_pct']
-        c = (b0 + b1) / 2
-        low = S.band_caption_like_frac__median < reference.shots().band_caption_like_frac__median.min()
-        y = f'caption band centred at {c:.0f} % of the height'
-        y += f'; shots with little caption text: {", ".join(str(int(s) + 1) for s in S.shot[low])}' if low.any() else '; captions in every shot'
-        return inside(c, 68, 73) and not low.any(), y, 'centred at 68–73 %; captions in every shot'
-
     def r125():
         if not audio:
             return NO_AUDIO
@@ -303,7 +296,7 @@ def rules(M):
 
     R.update({'P001': r001, 'P002': r002, 'P003': r003, 'P004': r004, 'P007': r007, 'P010': r010, 'P013': r013,
               'P015': r015, 'P017': r017, 'P023': r023, 'P024': r024, 'P025': r025, 'P027': r027, 'P030': r030,
-              'P031': r031, 'P041': r041, 'P078': r078, 'P115': r115, 'P125': r125, 'P126': r126, 'P127': r127,
+              'P031': r031, 'P041': r041, 'P078': r078, 'P125': r125, 'P126': r126, 'P127': r127,
               'P128': r128, 'P133': r133, 'P136': r136, 'P141': r141, 'P142': r142,
               'P029': lambda: from_checks(C, 'Camera moving (share of time)'),
               'P037': lambda: from_checks(C, 'Dissolves among transitions'),
@@ -351,7 +344,8 @@ def evaluate(run, S, V, C):
           *(['', 'Skipped without a transcript: ' + ', '.join(skipped + no_words) + '.'] if not has_words else []),
           '', 'To listen to (Claude cannot hear the mix): ' + ', '.join(ear.index) + '.', '',
           f"Not rules of the style, so never counted: {', '.join(HOW.index[HOW.check.isin(['rejected', 'one video', 'undeterminable'])])} "
-          '(rejected by the research, seen once, or undeterminable).', '']
+          '(rejected by the research, seen once, or undeterminable).', '',
+          f"Captions are not checked, so the caption patterns are left out: {', '.join(HOW.index[HOW.check == 'captions'])}.", '']
 
     W = ['Patterns: ' + (f'{len(held)} of {len(held) + len(failed)} measured patterns of the style hold.'
                          if len(held) + len(failed) else 'none could be measured.')]
@@ -377,10 +371,11 @@ def write_to_judge(run, P, to, ear, no_words):
          'For each pattern below, decide whether the video holds it, and write it into judged.md as '
          '`P0xx | yes / no / does not apply | what you saw, with shots and times`. Compare with frames of the originals '
          'where you can. A pattern counts only if you can see it (or read it) in the video.', '',
+         'Captions are not checked: where a statement speaks of captions, judge only the rest of it.', '',
          'Sources: stills/ (the middle frame of every shot), strips/ (every third frame of every shot), '
          + ('words.json (the narration, word by word with times).' if words else
             'no transcript, so the script patterns are skipped: ' + ', '.join(no_words) + '.'), '']
-    names = {'stills': 'From the stills: drawing, figures, sets, light, colour, captions',
+    names = {'stills': 'From the stills: drawing, figures, sets, light, colour',
              'frames': 'From the frame strips: motion, acting, effects, staging over time',
              'words': 'From the transcript: the script', 'context': 'Only for some stories'}
     for k in ('stills', 'frames', 'words', 'context'):

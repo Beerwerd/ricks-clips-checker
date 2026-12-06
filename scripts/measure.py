@@ -184,7 +184,6 @@ def frame_row(fr, y, prev, bandm, restm):
     o['edge_density_band'] = (e[bandm] > 100).mean()
     o['band_luma_mean'] = y[bandm].mean()
     o['rest_luma_mean'] = y[restm].mean()
-    o['band_caption_like_frac'] = caption_like(fr)[bandm].mean()
     if prev is not None:
         pfr, py = prev
         dy = np.abs(y - py)
@@ -493,8 +492,8 @@ def video_edges(d, trans):
     sp, f24 = ok.edge_speed_pct_w_per_s.to_numpy(), ok.F24.to_numpy()
     lum = d.luma_mean.to_numpy()
     o = {'open_luma_step': round(float(abs(lum[0] - lum[1:13].mean())), 2),
-         'open_edge_speed_median': round(float(sp[f24 <= 12].median()), 2) if (f24 <= 12).any() else None,
-         'end_edge_speed_median': round(float(sp[f24 >= len(d) - 12].median()), 2) if (f24 >= len(d) - 12).any() else None,
+         'open_edge_speed_median': round(float(np.median(sp[f24 <= 12])), 2) if (f24 <= 12).any() else None,
+         'end_edge_speed_median': round(float(np.median(sp[f24 >= len(d) - 12])), 2) if (f24 >= len(d) - 12).any() else None,
          'end_luma_step': round(float(abs(lum[-1] - lum[-12:].mean())), 2)}
     fades = []
     for t in trans:
@@ -510,11 +509,12 @@ def video_edges(d, trans):
 
 
 # ---------------------------------------------------------------- frame strips for the look check
-def strips(frames, edges, out, step=3, per_sheet=24, tw=180, th=320):
+def strips(frames, edges, out, per_sheet=24, tw=180, th=320):
     from PIL import Image, ImageDraw
     (out / 'strips').mkdir(exist_ok=True)
     for k, (s0, s1) in enumerate(zip(edges[:-1], edges[1:])):
-        f24s = [f for f in range(s0, s1, step) if f in frames]
+        # the kept frames are every third grid frame plus each shot's first: a shot may start off that grid
+        f24s = sorted(f for f in frames if s0 <= f < s1)
         for j in range(0, len(f24s), per_sheet):
             part = f24s[j:j + per_sheet]
             cols = min(8, len(part))

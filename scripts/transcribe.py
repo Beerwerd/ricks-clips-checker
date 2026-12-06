@@ -9,8 +9,13 @@ into a process that already holds scipy's.
 Exit code 3: openai-whisper is not installed."""
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
+
+# Whisper's word timing runs a parallel numba kernel. Numba's OpenMP pool can load a second libomp beside torch's,
+# which aborts the process on macOS (OMP Error #15); numba's own workqueue pool needs no OpenMP runtime.
+os.environ.setdefault('NUMBA_THREADING_LAYER', 'workqueue')
 
 
 def main():

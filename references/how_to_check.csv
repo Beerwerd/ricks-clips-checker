@@ -15,7 +15,7 @@ P012,D1,words,Claude reads words.json (the narration with word times)
 P013,D1,numbers,measured: patterns.py decides
 P014,D1,words,Claude reads words.json (the narration with word times)
 P015,D1,numbers,measured: patterns.py decides
-P016,D1,frames,Claude looks at strips/ (8 frames a second of every shot)
+P016,D1,captions,not checked: the skill leaves captions out
 P017,D1,numbers,measured: patterns.py decides
 P018,D1,words,Claude reads words.json (the narration with word times)
 P019,D1,words,Claude reads words.json (the narration with word times)
@@ -134,10 +134,10 @@ U002,D5,undeterminable,the research could not decide it: not a rule
 P112,D6,stills,Claude looks at stills/ beside frames of the originals
 P113,D6,stills,Claude looks at stills/ beside frames of the originals
 P114,D6,numbers,measured: patterns.py decides
-P115,D6,numbers,measured: patterns.py decides
-P116,D6,stills,Claude looks at stills/ beside frames of the originals
-P117,D6,frames,Claude looks at strips/ (8 frames a second of every shot)
-P118,D6,frames,Claude looks at strips/ (8 frames a second of every shot)
+P115,D6,captions,not checked: the skill leaves captions out
+P116,D6,captions,not checked: the skill leaves captions out
+P117,D6,captions,not checked: the skill leaves captions out
+P118,D6,captions,not checked: the skill leaves captions out
 P119,D6,stills,Claude looks at stills/ beside frames of the originals
 P120,D6,stills,Claude looks at stills/ beside frames of the originals
 P121,D6,frames,Claude looks at strips/ (8 frames a second of every shot)
@@ -158,17 +158,17 @@ P132,D7,sound,the maker listens: Claude cannot hear the mix
 R014,D7,rejected,not part of the style: the research rejected it; never hold a video to it
 O002,D7,one video,seen in one video or one case only: not a rule
 P133,X,numbers,measured: patterns.py decides
-P134,X,frames,Claude looks at strips/ (8 frames a second of every shot)
+P134,X,captions,not checked: the skill leaves captions out
 P135,X,sound,the maker listens: Claude cannot hear the mix
 P136,X,numbers,measured: patterns.py decides
-P137,X,frames,Claude looks at strips/ (8 frames a second of every shot)
+P137,X,captions,not checked: the skill leaves captions out
 P138,X,stills,Claude looks at stills/ beside frames of the originals
 O007,X,one video,seen in one video or one case only: not a rule
 P139,X,frames,Claude looks at strips/ (8 frames a second of every shot)
 P140,X,words,Claude reads words.json (the narration with word times)
 P141,X,numbers,measured: patterns.py decides
 P142,X,numbers,measured: patterns.py decides
-P143,X,frames,Claude looks at strips/ (8 frames a second of every shot)
+P143,X,captions,not checked: the skill leaves captions out
 P144,X,sound,the maker listens: Claude cannot hear the mix
 P145,X,stills,Claude looks at stills/ beside frames of the originals
 P146,X,stills,Claude looks at stills/ beside frames of the originals
@@ -199,7 +199,7 @@ P167,X,words,Claude reads words.json (the narration with word times)
 P168,X,frames,Claude looks at strips/ (8 frames a second of every shot)
 P169,X,stills,Claude looks at stills/ beside frames of the originals
 P170,X,stills,Claude looks at stills/ beside frames of the originals
-P171,X,frames,Claude looks at strips/ (8 frames a second of every shot)
+P171,X,captions,not checked: the skill leaves captions out
 P172,X,frames,Claude looks at strips/ (8 frames a second of every shot)
 P183,X,context,"only for an explainer video (no story, diagrams or text in the scene)"
 P173,X,words,Claude reads words.json (the narration with word times)

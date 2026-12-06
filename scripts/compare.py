@@ -89,8 +89,6 @@ CHECKS = [
      'the brightness inside a shot is steadier', 'the brightness changes more inside a shot (the light itself, or the camera sweeping between light and dark parts)', 1),
     ('New pictures per second', '/s', lambda S, V: share(S.upd_n_new, S.dur_s.where(S.upd_n_pairs > 0, 0)),
      'fewer new pictures per second: more frames are held', 'more new pictures per second: theirs hold more frames', 1),
-    ('Caption pixels in the caption band', '%', lambda S, V: 100 * wmedian(S.band_caption_like_frac__median, S.dur_s),
-     'less caption text: captions are smaller, thinner or on screen less of the time', 'more caption text: captions are bigger, bolder or on screen more of the time', 1),
     ('Loudness (integrated)', 'LUFS', lambda S, V: V.get('lufs_integrated', np.nan),
      'the sound is quieter', 'the sound is louder', 1),
     ('Loudness range', 'LU', lambda S, V: V.get('lra_lu', np.nan),
@@ -115,14 +113,12 @@ META = {
     'Fine detail (edge density)': ('detail', 'edge_density_rest__median'),
     'Sharpness (Laplacian variance)': ('detail', 'sharp_lapvar_rest__median'),
     'New pictures per second': ('animation rate', 'upd_new_content_rate_per_s'),
-    'Caption pixels in the caption band': ('captions', 'band_caption_like_frac__median'),
     'Loudness (integrated)': ('sound', None), 'Loudness range': ('sound', None),
 }
-PCT = {'gm_edge_speed__share_gt1': 100, 'edge_density_rest__median': 100, 'band_caption_like_frac__median': 100}
-AREAS = ['editing', 'camera', 'light', 'colour', 'detail', 'animation rate', 'captions', 'sound']
+PCT = {'gm_edge_speed__share_gt1': 100, 'edge_density_rest__median': 100}
+AREAS = ['editing', 'camera', 'light', 'colour', 'detail', 'animation rate', 'sound']
 AREA_WORDS = {'editing': 'editing (shot length and joins)', 'camera': 'camera movement', 'light': 'light',
-              'colour': 'colour', 'detail': 'detail', 'animation rate': 'animation rate',
-              'captions': 'captions', 'sound': 'loudness'}
+              'colour': 'colour', 'detail': 'detail', 'animation rate': 'animation rate', 'sound': 'loudness'}
 
 
 def andlist(xs):
